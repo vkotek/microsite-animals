@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Žádné krvavé fotky. Jen ověřená čísla z FAO, ČSÚ, WHO a časopisu Science o tom, co ve skutečnosti stojí za jídlem ze zvířat.">
+  <meta property="og:title" content="BEZ OBALU — Co ve skutečnosti stojí za jedním jídlem">
+  <meta property="og:description" content="86+ miliard suchozemských zvířat ročně. 83 % zemědělské půdy pro 18 % kalorií. Kalkulačka osobního dopadu a bezplatný návod na přechod.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://animals.pragensis.eu/">
+  <title>BEZ OBALU — Co ve skutečnosti stojí za jedním jídlem</title>
+
+  <link rel="canonical" href="https://animals.pragensis.eu/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Indikátor průběhu čtení (CSS scroll-timeline s JS fallbackem) -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <a href="#main-content" class="skip-link">Přejít na obsah</a>
+
+  <!-- Kompaktní mobilní horní lišta -->
+  <header class="app-bar">
+    <div class="app-bar__inner">
+      <a href="#top" class="brand" aria-label="BEZ OBALU — zpět nahoru">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__text">BEZ<span class="brand__accent">OBALU</span></span>
+      </a>
+
+      <div class="app-bar__actions">
+        <button
+          type="button"
+          class="pill-btn"
+          command="show-modal"
+          commandfor="sources-dialog"
+          data-open-dialog="sources-dialog">
+          Zdroje
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          id="share-btn"
+          aria-label="Sdílet tuto stránku">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SEKCE -->
+    <section id="top" class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <div class="eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Ověřená data · FAO · ČSÚ · WHO · Science</span>
+        </div>
+
+        <p class="hero__note">Žádné drastické fotky. Jen čísla, která na obalu nenajdeš.</p>
+
+        <h1 class="hero__title">
+          Co ve skutečnosti stojí za <span class="text-crimson">jedním jídlem</span>.
+        </h1>
+
+        <p class="hero__lead">
+          Obaly v obchodě ukazují šťastné krávy na pastvě. Realita velkochovů, spotřeby vody, půdy a dopadů na tvoje zdraví vypadá úplně jinak. Podívej se na tvrdá fakta.
+        </p>
+
+        <!-- Živé počítadlo od naskenování -->
+        <div class="live-card" aria-live="off">
+          <div class="live-card__header">
+            <span class="live-badge">
+              <span class="live-badge__dot" aria-hidden="true"></span>
+              OD CHVÍLE, KDY JSI OTEVŘEL/A STRÁNKU
+            </span>
+            <span class="live-timer" id="session-timer">00:00</span>
+          </div>
+          <div class="live-card__grid">
+            <div class="live-metric">
+              <span class="live-metric__value" id="live-global">0</span>
+              <span class="live-metric__label">Suchozemských zvířat zabito ve světě<br><small>(~2 736 každou sekundu · FAO)</small></span>
+            </div>
+            <div class="live-metric">
+              <span class="live-metric__value live-metric__value--amber" id="live-cz">0</span>
+              <span class="live-metric__label">Zvířat poraženo jen v ČR<br><small>(~4 každou sekundu · ČSÚ)</small></span>
+            </div>
+          </div>
+          <p class="live-card__footnote">
+            Nezahrnuje odhadem 1 až 2 biliony zabitých ryb a dalších mořských živočichů ročně.
+          </p>
+        </div>
+
+        <div class="hero__cta-row">
+          <a href="#cisla" class="btn btn--primary">
+            <span>Ukázat tvrdá čísla</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+            </svg>
+          </a>
+          <a href="#kalkulacka" class="btn btn--ghost">Spočítat můj dopad</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCE 1: TVRDÁ ČÍSLA -->
+    <section id="cisla" class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__kicker">01 · TVRDÁ ČÍSLA</span>
+          <h2 class="section__title">Šest faktů, které živočišný průmysl raději schovává</h2>
+          <p class="section__sub">Etika, planeta i lidské zdraví v datech mezinárodních vědeckých institucí a Českého statistického úřadu.</p>
+        </div>
+
+        <div class="stats-container">
+          <div class="stats-grid">
+            <article class="stat-card stat-card--featured reveal">
+              <div class="stat-card__top">
+                <span class="stat-tag stat-tag--crimson">MĚŘÍTKO ZABÍJENÍ</span>
+                <span class="stat-source">FAO · ČSÚ 2025</span>
+              </div>
+              <p class="stat-card__number">86+ <span class="stat-card__unit">mld.</span></p>
+              <h3 class="stat-card__heading">Suchozemských zvířat zabito každý rok</h3>
+              <p class="stat-card__body">
+                Jen v <strong>České republice</strong> skončí na jatkách přes <strong>126 milionů zvířat ročně</strong> (z toho 123,9 mil. drůbeže, 2,36 mil. prasat a 223 tis. skotu). K tomu připočti biliony ryb.
+              </p>
+            </article>
+
+            <article class="stat-card reveal">
+              <div class="stat-card__top">
+                <span class="stat-tag stat-tag--crimson">KRÁTKÝ ŽIVOT</span>
+                <span class="stat-source">Velkochovy</span>
+              </div>
+              <p class="stat-card__number">35–42 <span class="stat-card__unit">dní</span></p>
+              <h3 class="stat-card__heading">Tolik žije kuře na maso</h3>
+              <p class="stat-card__body">
+                Kuřata (brojlery) jsou vyšlechtěna k extrémně rychlému růstu a porážena ještě jako mláďata. Prasata žijí v průměru jen <strong>6 měsíců</strong> (přirozeně 15–20 let).
+              </p>
+            </article>
+
+            <article class="stat-card reveal">
+              <div class="stat-card__top">
+                <span class="stat-tag stat-tag--amber">PLÝTVÁNÍ PŮDOU</span>
+                <span class="stat-source">Science · 2018</span>
+              </div>
+              <p class="stat-card__number">83 <span class="stat-card__unit">%</span></p>
+              <h3 class="stat-card__heading">Zemědělské půdy pro 18 % kalorií</h3>
+              <p class="stat-card__body">
+                Studie Oxfordské univerzity (38 700 farem v 119 zemích) ukázala, že živočišná výroba zabírá <strong>83 % světové zemědělské půdy</strong>, ale dodává jen <strong>18 % kalorií</strong>.
+              </p>
+            </article>
+
+            <article class="stat-card reveal">
+              <div class="stat-card__top">
+                <span class="stat-tag stat-tag--amber">VODNÍ STOPA</span>
+                <span class="stat-source">WFN</span>
+              </div>
+              <p class="stat-card__number">15 400 <span class="stat-card__unit">L</span></p>
+              <h3 class="stat-card__heading">Vody na jediný kilogram hovězího</h3>
+              <p class="stat-card__body">
+                Na jeden 200g burger padne přes <strong>3 000 litrů vody</strong> — to odpovídá zhruba dvěma měsícům každodenního sprchování.
+              </p>
+            </article>
+
+            <article class="stat-card reveal">
+              <div class="stat-card__top">
+                <span class="stat-tag stat-tag--crimson">ZDRAVÍ</span>
+                <span class="stat-source">WHO / IARC</span>
+              </div>
+              <p class="stat-card__number">Skupina 1</p>
+              <h3 class="stat-card__heading">Zpracované maso je prokázaný karcinogen</h3>
+              <p class="stat-card__body">
+                Světová zdravotnická organizace zařadila uzeniny (šunku, párky, salámy, slaninu) do stejné kategorie síly důkazů karcinogenity jako tabák. Červené maso spadá do <strong>Skupiny 2A</strong>.
+              </p>
+            </article>
+
+            <article class="stat-card reveal">
+              <div class="stat-card__top">
+                <span class="stat-tag stat-tag--amber">ANTIBIOTIKA</span>
+                <span class="stat-source">WHO</span>
+              </div>
+              <p class="stat-card__number">~70 <span class="stat-card__unit">%</span></p>
+              <h3 class="stat-card__heading">Světových antibiotik končí u zvířat</h3>
+              <p class="stat-card__body">
+                Masivní podávání antibiotik v přeplněných halách urychluje vznik superbakterií odolných vůči lékům — jedné z největších hrozeb moderní medicíny.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCE 2: OSOBNÍ KALKULAČKA DOPADU -->
+    <section id="kalkulacka" class="section section--tinted">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__kicker">02 · TVŮJ TALÍŘ V ČÍSLECH</span>
+          <h2 class="section__title">Co všechno ušetříš přechodem na rostlinnou stravu?</h2>
+          <p class="section__sub">Nastav svůj současný jídelníček a zjisti, kolik životů, vody, emisí a půdy tvé rozhodnutí přímo ovlivní.</p>
+        </div>
+
+        <div class="calc-card reveal">
+          <div class="calc-toolbar">
+            <div class="preset-group" role="group" aria-label="Rychlé předvolby jídelníčku">
+              <button type="button" class="mini-pill" data-meat="4" data-dairy="6">Víkendově</button>
+              <button type="button" class="mini-pill is-active" data-meat="10" data-dairy="10">Český průměr</button>
+              <button type="button" class="mini-pill" data-meat="14" data-dairy="14">2× denně</button>
+              <button type="button" class="mini-pill" data-meat="21" data-dairy="18">Ke každému jídlu</button>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="meat-range">Porce masa a ryb za týden</label>
+              <output for="meat-range" id="meat-output" class="slider-value">10 porcí</output>
+            </div>
+            <input type="range" id="meat-range" min="1" max="21" value="10" step="1" class="range-input">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="dairy-range">Porce mléčných výrobků a vajec za týden</label>
+              <output for="dairy-range" id="dairy-output" class="slider-value">10 porcí</output>
+            </div>
+            <input type="range" id="dairy-range" min="0" max="21" value="10" step="1" class="range-input">
+          </div>
+
+          <div class="horizon-tabs" role="group" aria-label="Časový horizont">
+            <button type="button" class="horizon-btn is-active" data-years="1" aria-pressed="true">1 rok</button>
+            <button type="button" class="horizon-btn" data-years="5" aria-pressed="false">5 let</button>
+            <button type="button" class="horizon-btn" data-years="10" aria-pressed="false">10 let</button>
+          </div>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="result-tile result-tile--primary">
+              <span class="result-tile__label">Ušetřených zvířecích životů</span>
+              <span class="result-tile__num result-tile__num--crimson" id="res-animals">~34 zvířat</span>
+              <span class="result-tile__note" id="res-animals-note">Konzervativní odhad suchozemských zvířat a ryb dle složení průměrné spotřeby v ČR.</span>
+            </div>
+
+            <div class="result-tile">
+              <span class="result-tile__label">Ušetřená voda</span>
+              <span class="result-tile__num" id="res-water">385 000 L</span>
+              <span class="result-tile__note" id="res-water-note">Zhruba 2 567 plných van vody</span>
+            </div>
+
+            <div class="result-tile">
+              <span class="result-tile__label">Ušetřené emise CO₂e</span>
+              <span class="result-tile__num" id="res-co2">1 140 kg</span>
+              <span class="result-tile__note" id="res-co2-note">Jako 6 700 km jízdy autem</span>
+            </div>
+
+            <div class="result-tile">
+              <span class="result-tile__label">Uvolněná zemědělská půda</span>
+              <span class="result-tile__num" id="res-land">2 450 m²</span>
+              <span class="result-tile__note" id="res-land-note">Plocha téměř 9 tenisových kurtů</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCE 3: CO OBAL NEŘEKNE (NATIVNÍ AKORDEON) -->
+    <section id="dopady" class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__kicker">03 · ETIKA · PLANETA · ZDRAVÍ</span>
+          <h2 class="section__title">Co se děje za zdmi velkochovů a v našem těle</h2>
+          <p class="section__sub">Rozklikni jednotlivé oblasti a podívej se na fakta bez marketingových filtrů.</p>
+        </div>
+
+        <section class="accordion" id="impacts-accordion" aria-labelledby="impacts-list-label">
+          <div class="accordion__bar">
+            <span id="impacts-list-label" class="accordion__count">6 klíčových oblastí</span>
+            <button
+              type="button"
+              class="text-btn"
+              commandfor="impacts-accordion"
+              command="--toggle-all"
+              data-toggle-all="impacts-accordion"
+              aria-expanded="false">
+              <span class="expand">Rozbalit vše</span>
+              <span class="collapse">Sbalit vše</span>
+            </button>
+          </div>
+
+          <details open>
+            <summary>
+              <span class="summary-main">
+                <span class="summary-title">Velkochovy: cítící bytosti jako zboží</span>
+                <span class="summary-tag">Standardní praxe</span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p>Prasata mají inteligenci srovnatelnou s tříletým dítětem a silné sociální vazby. Přesto drtivá většina hospodářských zvířat nikdy neuvidí slunce ani pastvu.</p>
+              <ul>
+                <li><strong>Porodní klece:</strong> Prasnice tráví týdny v kovových klecích, kde se nemohou ani otočit, aby mohla selata pít.</li>
+                <li><strong>Rychlokrmení kuřat:</strong> Brojlery rostou tak nepřirozeně rychle, že jim často nevydrží kosti ani srdce, než po 5 týdnech skončí na jatkách.</li>
+                <li><strong>Mrzačení bez anestezie:</strong> U selat je běžné zkracování ocásků a kastrace; u kuřat zkracování zobáků kvůli stresu z přelidnění.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="summary-main">
+                <span class="summary-title">Mléko a vejce nejsou „bez utrpení“</span>
+                <span class="summary-tag">Skrytá cena</span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p>Mnoho lidí si myslí, že mléko a vejce nezabíjejí. Ve skutečnosti jsou mléčný i vaječný průmysl přímo propojené s masným.</p>
+              <ul>
+                <li><strong>Krávy dávají mléko jen pro svá mláďata:</strong> Dojnice jsou opakovaně uměle oplodňovány a telata jsou jim odebírána těsně po porodu. Samci končí na telecí maso; vyčerpané krávy po 4–6 letech na jatkách.</li>
+                <li><strong>Kohoutci ve vaječném průmyslu:</strong> Samci nosných plemen nesnášejí vejce a nevyplatí se je vykrmovat, proto jsou po vylíhnutí hromadně usmrcováni (plynem či drcením).</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="summary-main">
+                <span class="summary-title">Planeta: pralesy, klima a oceány</span>
+                <span class="summary-tag">Až −73 % emisí z jídla</span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p>Podle nejrozsáhlejší studie v časopise <em>Science</em> (Poore &amp; Nemecek) je vyřazení masa a mléčných výrobků <strong>největším jednotlivým krokem</strong>, jak může člověk snížit svou ekologickou stopu.</p>
+              <ul>
+                <li>Chov dobytka a pěstování krmné sóji (drtivá většina sóji jde zvířatům, ne lidem na tofu) je <strong>hlavní příčinou kácení amazonského pralesa</strong>.</li>
+                <li>Přechod lidstva na rostlinnou stravu by uvolnil až <strong>75 % zemědělské půdy</strong> — rozlohu USA, Číny, EU a Austrálie dohromady — která by mohla znovu zarůst lesy.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="summary-main">
+                <span class="summary-title">Tvoje zdraví: rakovina, srdce a cévy</span>
+                <span class="summary-tag">WHO / IARC</span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p>Vysoká spotřeba živočišných produktů patří v Česku k hlavním faktorům civilizačních onemocnění — přičemž ČR dlouhodobě patří ke světové špičce v úmrtnosti na rakovinu tlustého střeva a kardiovaskulární nemoci.</p>
+              <ul>
+                <li>Každých <strong>50 g zpracovaného masa denně</strong> (asi dva plátky šunky či jeden párek) zvyšuje riziko rakoviny tlustého střeva přibližně o <strong>18 %</strong> (WHO/IARC).</li>
+                <li>Dobře naplánovaná rostlinná strava je podle předních světových výživových asociací vhodná pro <strong>všechny fáze života</strong> a prokazatelně snižuje riziko infarktu, cukrovky 2. typu i vysokého tlaku.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="summary-main">
+                <span class="summary-title">Antibiotika a hrozba budoucích pandemií</span>
+                <span class="summary-tag">Zoonózy a rezistence</span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p>Tisíce geneticky téměř identických zvířat natěsnaných v uzavřených halách vytvářejí ideální inkubátor pro mutace virů a bakterií.</p>
+              <ul>
+                <li>Přes <strong>70 % světové produkce antibiotik</strong> směřuje do živočišného průmyslu, což vede k šíření bakterií odolných vůči lidským lékům.</li>
+                <li>Ptačí chřipka (H5N1), prasečí chřipka i další zoonotická onemocnění vznikají nebo se masivně šíří právě v intenzivních chovech.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="summary-main">
+                <span class="summary-title">Česká realita v číslech (ČSÚ)</span>
+                <span class="summary-tag">85,3 kg masa / osobu</span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p>Průměrný obyvatel České republiky sní <strong>85,3 kg masa ročně</strong> (ČSÚ 2024) — výrazně nad doporučeními zdravotníků i planetárními limity.</p>
+              <ul>
+                <li>Roční skladba na 1 osobu v ČR: <strong>43,3 kg vepřového</strong>, <strong>30,9 kg drůbežího</strong> a <strong>9,1 kg hovězího</strong>.</li>
+                <li>Za tímto číslem stojí přes <strong>126 milionů poražených zvířat ročně</strong> jen na území České republiky. Každý jeden talíř bez zvířat má přímý, měřitelný dopad.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <!-- SEKCE 4: PŘÍMÁ VÝZVA K PŘECHODU -->
+    <section id="zmena" class="section section--shift">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__kicker section__kicker--green">04 · ROZHODNUTÍ JE NA TOBĚ</span>
+          <h2 class="section__title">Nemusíš tohle financovat. <span class="text-green">Přejdi na rostlinnou stravu dnes.</span></h2>
+          <p class="section__sub">
+            Každý nákup je hlasování peněženkou. Dnes už se nemusíš vzdát chuti ani bílkovin — stačí změnit, co dáváš do košíku.
+          </p>
+        </div>
+
+        <!-- Závazková karta -->
+        <div class="pledge-card reveal">
+          <div class="pledge-card__top">
+            <span class="pledge-badge">PŘÍMÝ KROK</span>
+            <h3 class="pledge-card__title">Přestaň jíst zvířata. Začni hned dalším jídlem.</h3>
+            <p class="pledge-card__body">
+              V každém českém supermarketu dnes najdeš tofu, tempeh, luštěniny, rostlinná mléka i chutné alternativy klasických jídel. Jediné, co si pohlídej, je <strong>vitamín B12</strong> (který ostatně ve velkochovech dostávají jako doplněk i samotná zvířata).
+            </p>
+          </div>
+
+          <div class="pledge-actions">
+            <button
+              type="button"
+              class="btn btn--green"
+              command="show-modal"
+              commandfor="starter-dialog"
+              data-open-dialog="starter-dialog">
+              Bezplatný průvodce &amp; výzva (ČR)
+            </button>
+
+            <button
+              type="button"
+              class="btn btn--danger-outline"
+              command="show-modal"
+              commandfor="docs-dialog"
+              data-open-dialog="docs-dialog">
+              Podívat se na dokumenty (Dominion)
+            </button>
+
+            <button type="button" class="btn btn--ghost" id="share-btn-bottom">
+              Poslat stránku známým
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand"><strong>BEZ OBALU</strong> · Nezávislá QR osvěta o živočišném průmyslu</p>
+      <p class="site-footer__note">
+        Data vycházejí ze statistik FAO, Českého statistického úřadu (ČSÚ 2024/2025), Světové zdravotnické organizace (WHO/IARC), Water Footprint Network a Oxfordské univerzity (Science, 2018).
+      </p>
+      <button
+        type="button"
+        class="text-btn"
+        command="show-modal"
+        commandfor="sources-dialog"
+        data-open-dialog="sources-dialog">
+        Zobrazit všechny vědecké zdroje →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Mobilní spodní navigační lišta -->
+  <nav class="bottom-nav" aria-label="Sekce stránky">
+    <a href="#cisla" class="bottom-nav__item is-active" data-nav="cisla">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+      </svg>
+      <span>Čísla</span>
+    </a>
+    <a href="#kalkulacka" class="bottom-nav__item" data-nav="kalkulacka">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/>
+      </svg>
+      <span>Kalkulačka</span>
+    </a>
+    <a href="#dopady" class="bottom-nav__item" data-nav="dopady">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span>Dopady</span>
+    </a>
+    <a href="#zmena" class="bottom-nav__item" data-nav="zmena">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </svg>
+      <span>Změna</span>
+    </a>
+  </nav>
+
+  <!-- Nativní Dialog 1: Ověřené zdroje -->
+  <dialog id="sources-dialog" class="sheet-dialog" closedby="any" aria-labelledby="sources-title">
+    <div class="sheet-dialog__handle" aria-hidden="true"></div>
+    <div class="sheet-dialog__header">
+      <h1 id="sources-title" class="sheet-dialog__title">Ověřené vědecké zdroje</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Zavřít zdroje" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="sheet-dialog__body">
+      <ul class="source-list">
+        <li>
+          <strong>86+ miliard suchozemských zvířat ročně:</strong>
+          FAOSTAT (Organizace OSN pro výživu a zemědělství) &amp; Our World in Data — globální porážky hospodářských zvířat.
+        </li>
+        <li>
+          <strong>126+ milionů poražených zvířat &amp; 85,3 kg masa / osobu v ČR:</strong>
+          Český statistický úřad (ČSÚ) — <em>Porážky hospodářských zvířat (2025)</em> a <em>Spotřeba potravin (2024)</em>.
+        </li>
+        <li>
+          <strong>83 % zemědělské půdy pro 18 % kalorií a až −73 % emisí z jídla:</strong>
+          Poore, J., &amp; Nemecek, T. (2018). <em>Reducing food’s environmental impacts through producers and consumers.</em> Science, 360(6392).
+        </li>
+        <li>
+          <strong>15 400 litrů vody na 1 kg hovězího:</strong>
+          Mekonnen, M. M., &amp; Hoekstra, A. Y. / Water Footprint Network — globální vodní stopa zemědělských produktů.
+        </li>
+        <li>
+          <strong>Karcinogenita zpracovaného a červeného masa (Skupina 1 a 2A):</strong>
+          Světová zdravotnická organizace (WHO / IARC) — <em>Carcinogenicity of consumption of red and processed meat</em>.
+        </li>
+        <li>
+          <strong>~70 % globálních antibiotik v živočišné výrobě:</strong>
+          WHO — <em>Antimicrobial resistance &amp; Stop using antibiotics in healthy animals</em>.
+        </li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- Nativní Dialog 2: Bezplatný průvodce přechodem (ČR) -->
+  <dialog id="starter-dialog" class="sheet-dialog" closedby="any" aria-labelledby="starter-title">
+    <div class="sheet-dialog__handle" aria-hidden="true"></div>
+    <div class="sheet-dialog__header">
+      <h1 id="starter-title" class="sheet-dialog__title">Začni rostlinně dnes</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Zavřít průvodce" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="sheet-dialog__body">
+      <div class="tip-box">
+        <h2>4 rychlé tipy na první týden</h2>
+        <ol>
+          <li><strong>Vyměň základ oblíbených jídel:</strong> Místo kuřete uzené tofu či sójové nudličky, do boloňské červenou čočku, do kávy ovesné mléko.</li>
+          <li><strong>Bílkoviny najdeš snadno:</strong> Čočka, cizrna, fazole, tofu, tempeh, seitan, ovesné vločky, semínka a ořechy.</li>
+          <li><strong>Vitamín B12:</strong> Jediný nutný doplněk (koupíš v každé lékárně za pár korun — v zimě přidej i vitamín D).</li>
+          <li><strong>Neřeš dokonalost, řeš směr:</strong> Uděláš chybu u složení v obchodě? Nic se neděje, příště už víš.</li>
+        </ol>
+      </div>
+
+      <h2 class="support-sub">České projekty, výzvy a recepty zdarma</h2>
+      <ul class="support-links">
+        <li>
+          <a href="https://veggiechallenge.cz/" target="_blank" rel="noopener noreferrer">
+            <span><strong>Veggie Challenge</strong> — 30denní výzva a jídelníčky zdarma</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://rostlinne.cz/" target="_blank" rel="noopener noreferrer">
+            <span><strong>Rostlinně.cz</strong> — recepty, produkty v ČR a průvodce</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.veganstvi.cz/" target="_blank" rel="noopener noreferrer">
+            <span><strong>Veganství.cz</strong> — vše o výživě, B12 a začátcích</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://soucitne.cz/" target="_blank" rel="noopener noreferrer">
+            <span><strong>Soucitně.cz</strong> — mapa restaurací a česká komunita</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- Nativní Dialog 3: Investigativní dokumenty -->
+  <dialog id="docs-dialog" class="sheet-dialog" closedby="any" aria-labelledby="docs-title">
+    <div class="sheet-dialog__handle" aria-hidden="true"></div>
+    <div class="sheet-dialog__header">
+      <h1 id="docs-title" class="sheet-dialog__title">Dokumenty bez cenzury</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Zavřít dokumenty" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="sheet-dialog__body">
+      <p class="dialog-intro">
+        Jestli si nejsi jistý/á, jestli jsou čísla na téhle stránce přehnaná, podívej se na vlastní oči na standardní praxi chovů (obsahuje syrové záběry):
+      </p>
+      <ul class="support-links">
+        <li>
+          <a href="https://www.dominionmovement.com/watch" target="_blank" rel="noopener noreferrer">
+            <span><strong>Dominion (2018)</strong> — zdarma online (dostupné české titulky)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.zviratanejime.cz/" target="_blank" rel="noopener noreferrer">
+            <span><strong>Zvířata nejíme</strong> — česká svědectví z tuzemských farem a jatek</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.obrancizvirat.cz/" target="_blank" rel="noopener noreferrer">
+            <span><strong>OBRAZ – Obránci zvířat</strong> — české kampaně a vyšetřování</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.nationearth.com/" target="_blank" rel="noopener noreferrer">
+            <span><strong>Earthlings (Pozemšťané)</strong> — kultovní dokument s J. Phoenixem</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- Toast oznámení -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

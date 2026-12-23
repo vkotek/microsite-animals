@@ -1,0 +1,16 @@
+{
+  "name": "BEZ OBALU — Pravda o tom, co končí na talíři",
+  "short_name": "BEZ OBALU",
+  "description": "Ověřená data o živočišném průmyslu, kalkulačka osobního dopadu, zdravotní a ekologická fakta a bezplatné zdroje pro přechod na rostlinnou stravu.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
